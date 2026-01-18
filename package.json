@@ -1,0 +1,17 @@
+{
+  "name": "changan-football-manager",
+  "version": "1.0.0",
+  "description": "长安众志诚足球队管理系统 - Node.js版",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.0"
+  },
+  "keywords": ["football", "team", "management"],
+  "license": "MIT"
+}

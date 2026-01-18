@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>长安众志诚足球队管理系统</title>
+    <style>
+        :root {
+            --bg-dark: #0f0f1a;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --bg-hover: rgba(255, 255, 255, 0.1);
+            --primary-gold: #ffd700;
+            --secondary-gold: #f5c800;
+            --accent-gold: #ffec8b;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --success: #00c896;
+            --danger: #ff6b6b;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* 背景粒子效果 */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { transform: translateY(-100px) translateX(50px); opacity: 0.6; }
+        }
+
+        /* 布局 */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 头部 */
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.95em;
+        }
+
+        /* 导航栏 */
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 25px;
+            padding: 12px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            font-weight: 500;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            color: #1a1a2e;
+        }
+
+        /* 内容卡片 */
+        .content-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-gold);
+        }
+
+        /* 统计卡片网格 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-gold);
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary-gold);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            color: #1a1a2e;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.85em;
+        }
+
+        /* 表格样式 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .data-table th {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+
+        .data-table tr:hover {
+            background: var(--bg-hover);
+        }
+
+        /* 表单样式 */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 12px 16px;
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* 标签 */
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .tag-gold {
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            color: #1a1a2e;
+        }
+
+        .tag-blue {
+            background: rgba(0, 150, 255, 0.2);
+            color: #4dabf7;
+        }
+
+        .tag-green {
+            background: rgba(0, 200, 150, 0.2);
+            color: var(--success);
+        }
+
+        .tag-red {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--danger);
+        }
+
+        /* 弹窗样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-dark);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--glass-border);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--primary-gold);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5em;
+            cursor: pointer;
+            padding: 5px;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state p {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .empty-state small {
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        /* 搜索框 */
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 1em;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+        }
+
+        /* 球员卡片 */
+        .player-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .player-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #1a1a2e;
+            font-size: 1.2em;
+        }
+
+        .player-info {
+            flex: 1;
+        }
+
+        .player-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .player-number {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .nav-tabs {
+                gap: 6px;
+                padding: 10px;
+            }
+
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 0.9em;
+            }
+
+            .content-card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-value {
+                font-size: 1.4em;
+            }
+
+            .data-table {
+                font-size: 0.9em;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 10px 12px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-btn {
+                padding: 8px 12px;
+                font-size: 0.85em;
+            }
+        }
+
+        /* 动画 */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 比赛卡片 */
+        .match-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .match-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .match-date {
+            text-align: center;
+            padding: 10px 15px;
+            background: var(--bg-hover);
+            border-radius: 10px;
+        }
+
+        .match-date .month {
+            font-size: 0.85em;
+            color: var(--text-muted);
+        }
+
+        .match-date .day {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary-gold);
+        }
+
+        .match-teams {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-weight: 500;
+        }
+
+        .match-teams .score {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary-gold);
+        }
+
+        .match-result {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .match-result.win {
+            background: rgba(0, 200, 150, 0.2);
+            color: var(--success);
+        }
+
+        .match-result.loss {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--danger);
+        }
+
+        .match-result.draw {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        /* 进球球员标签 */
+        .scorer-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--bg-hover);
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 4px;
+        }
+
+        .scorer-tag .goals {
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            color: #1a1a2e;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85em;
+        }
+
+        /* 加载状态 */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--glass-border);
+            border-top-color: var(--primary-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 图表容器 */
+        .chart-container {
+            margin-top: 25px;
+        }
+
+        .chart-container h4 {
+            color: var(--primary-gold);
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        /* 进球排行样式 */
+        .goals-rank-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .goals-rank-item:hover {
+            background: rgba(255, 215, 0, 0.08);
+        }
+
+        .goals-rank-item.top3 {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .goals-rank-item.top3:hover {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.1));
+        }
+
+        .rank-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 14px;
+        }
+
+        .rank-badge.gold {
+            background: linear-gradient(135deg, #ffd700, #ffec8b);
+            color: #1a1a2e;
+        }
+
+        .rank-badge.silver {
+            background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+            color: #1a1a2e;
+        }
+
+        .rank-badge.bronze {
+            background: linear-gradient(135deg, #cd7f32, #daa06d);
+            color: #1a1a2e;
+        }
+
+        .rank-badge.normal {
+            background: rgba(255,255,255,0.1);
+            color: #ffffff;
+        }
+
+        .goals-rank-item .player-name {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .goals-rank-item .goals-count {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #ffd700;
+        }
+
+        /* 移动端优化 */
+        @media (max-width: 480px) {
+            .goals-rank-item {
+                padding: 10px;
+            }
+
+            .rank-badge {
+                width: 28px;
+                height: 28px;
+                font-size: 0.85em;
+                margin-right: 10px;
+            }
+
+            .goals-rank-item .goals-count {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <div id="particles"></div>
+
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>⚽ 长安众志诚足球队</h1>
+            <p>球员管理 · 比赛记录 · 进球统计 · 考勤系统</p>
+        </header>
+
+        <!-- 导航栏 -->
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-tab="overview">数据总览</button>
+            <button class="nav-btn" data-tab="players">球员管理</button>
+            <button class="nav-btn" data-tab="matches">比赛管理</button>
+            <button class="nav-btn" data-tab="goals">进球统计</button>
+            <button class="nav-btn" data-tab="attendance">考勤管理</button>
+            <button class="nav-btn" data-tab="finance">财务管理</button>
+            <button class="nav-btn" data-tab="data">数据管理</button>
+        </nav>
+
+        <!-- 数据总览 -->
+        <section class="content-card" id="overview-section">
+            <h2 class="section-title">数据总览</h2>
+            <div class="stats-grid" id="overview-stats">
+                <div class="loading">加载中...</div>
+            </div>
+            <div class="chart-container">
+                <div id="goalsChart"></div>
+            </div>
+        </section>
+
+        <!-- 球员管理 -->
+        <section class="content-card" id="players-section" style="display: none;">
+            <h2 class="section-title">球员管理</h2>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="player-search" placeholder="搜索球员（姓名或号码）...">
+            </div>
+
+            <button class="btn btn-primary" onclick="openPlayerModal()">
+                ➕ 添加球员
+            </button>
+
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>号码</th>
+                            <th>姓名</th>
+                            <th>进球</th>
+                            <th>出勤</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="players-tbody">
+                        <tr><td colspan="5" class="loading">加载中...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 比赛管理 -->
+        <section class="content-card" id="matches-section" style="display: none;">
+            <h2 class="section-title">比赛管理</h2>
+            
+            <button class="btn btn-primary" onclick="openMatchModal()">
+                ➕ 添加比赛
+            </button>
+
+            <div id="matches-list">
+                <div class="loading">加载中...</div>
+            </div>
+        </section>
+
+        <!-- 进球统计 -->
+        <section class="content-card" id="goals-section" style="display: none;">
+            <h2 class="section-title">进球统计</h2>
+            <div id="goals-list">
+                <div class="loading">加载中...</div>
+            </div>
+        </section>
+
+        <!-- 考勤管理 -->
+        <section class="content-card" id="attendance-section" style="display: none;">
+            <h2 class="section-title">出勤统计</h2>
+            <div id="attendance-stats">
+                <div class="loading">加载中...</div>
+            </div>
+        </section>
+
+        <!-- 财务管理 -->
+        <section class="content-card" id="finance-section" style="display: none;">
+            <h2 class="section-title">💰 财务管理</h2>
+            
+            <!-- 年度汇总 -->
+            <div class="stats-grid" id="finance-summary">
+                <div class="loading">加载中...</div>
+            </div>
+            
+            <!-- 添加记录按钮 -->
+            <button class="btn btn-primary" onclick="openFinanceModal()" style="margin-bottom: 20px;">
+                ➕ 添加记录
+            </button>
+            
+            <!-- 收支明细表 -->
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>日期</th>
+                            <th>类型/结果</th>
+                            <th>收入</th>
+                            <th>支出</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="finance-table-body">
+                        <tr><td colspan="5" class="loading">加载中...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 数据管理 -->
+        <section class="content-card" id="data-section" style="display: none;">
+            <h2 class="section-title">数据管理</h2>
+            
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
+                <button class="btn btn-secondary" onclick="exportAllData()">📤 导出数据</button>
+                <button class="btn btn-secondary" onclick="importData()">📥 导入数据</button>
+                <button class="btn btn-secondary" onclick="showStorageInfo()">💾 存储状态</button>
+                <button class="btn btn-danger" onclick="openResetModal()">🗑️ 清除数据</button>
+                <input type="file" id="import-file" accept=".json" style="display: none;" onchange="handleFileImport(this)">
+            </div>
+            
+            <p style="color: var(--text-muted); font-size: 0.85em;">
+                提示：数据存储在服务器数据库中，所有用户访问同一份数据。
+            </p>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2025 长安众志诚足球队 · 数据管理系统</p>
+    </footer>
+
+    <!-- 球员编辑模态框 -->
+    <div class="modal-overlay" id="player-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="player-modal-title">添加球员</h3>
+                <button class="modal-close" onclick="closePlayerModal()">×</button>
+            </div>
+            <form id="player-form" onsubmit="savePlayer(event)">
+                <input type="hidden" id="player-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>姓名 *</label>
+                        <input type="text" class="form-input" id="player-name" required placeholder="请输入姓名">
+                    </div>
+                    <div class="form-group">
+                        <label>球衣号码</label>
+                        <input type="number" class="form-input" id="player-number" placeholder="10">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 25px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">保存</button>
+                    <button type="button" class="btn btn-secondary" onclick="closePlayerModal()">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 比赛编辑模态框 -->
+    <div class="modal-overlay" id="match-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="match-modal-title">添加比赛</h3>
+                <button class="modal-close" onclick="closeMatchModal()">×</button>
+            </div>
+            <form id="match-form" onsubmit="saveMatch(event)">
+                <input type="hidden" id="match-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>比赛日期 *</label>
+                        <input type="date" class="form-input" id="match-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>对手球队 *</label>
+                        <input type="text" class="form-input" id="match-opponent" required placeholder="对手名称">
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>我方进球 *</label>
+                        <input type="number" class="form-input" id="match-our-goals" required placeholder="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>对方进球 *</label>
+                        <input type="number" class="form-input" id="match-their-goals" required placeholder="0" min="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>进球球员</label>
+                    <select class="form-select" id="match-scorers" multiple style="height: 100px;">
+                    </select>
+                    <small style="color: var(--text-muted);">按住Ctrl选择多个球员</small>
+                </div>
+                <div class="form-group">
+                    <label>参赛球员</label>
+                    <select class="form-select" id="match-attendees" multiple style="height: 100px;">
+                    </select>
+                    <small style="color: var(--text-muted);">按住Ctrl选择多个球员</small>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 25px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">保存</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeMatchModal()">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 财务记录编辑模态框 -->
+    <div class="modal-overlay" id="finance-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="finance-modal-title">添加记录</h3>
+                <button class="modal-close" onclick="closeFinanceModal()">×</button>
+            </div>
+            <form id="finance-form" onsubmit="saveFinance(event)">
+                <input type="hidden" id="finance-record-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>日期 *</label>
+                        <input type="date" class="form-input" id="finance-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>关联比赛（可选）</label>
+                        <select class="form-select" id="finance-match" onchange="onFinanceMatchChange()">
+                            <option value="">-- 不关联比赛 --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" id="finance-date-group">
+                    <label>说明</label>
+                    <input type="text" class="form-input" id="finance-description" placeholder="费用说明">
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>收入金额</label>
+                        <input type="number" class="form-input" id="finance-income" placeholder="0" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>场地费</label>
+                        <input type="number" class="form-input" id="finance-venue-fee" placeholder="0" min="0" step="0.01">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>其他支出</label>
+                    <input type="number" class="form-input" id="finance-expense" placeholder="0" min="0" step="0.01">
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 25px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">保存</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeFinanceModal()">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 重置确认模态框 -->
+    <div class="modal-overlay" id="reset-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">确认清除</h3>
+                <button class="modal-close" onclick="closeResetModal()">×</button>
+            </div>
+            <p style="margin-bottom: 20px; color: var(--text-secondary);">
+                确定要清除所有数据吗？此操作不可恢复！
+            </p>
+            <form onsubmit="verifyResetPassword(event)">
+                <div class="form-group">
+                    <label>请输入管理员密码</label>
+                    <input type="password" class="form-input" id="reset-password" placeholder="密码">
+                    <p id="reset-error" style="color: var(--danger); font-size: 0.85em; display: none; margin-top: 8px;"></p>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-danger" style="flex: 1;">确认清除</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeResetModal()">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 引入API模块 -->
+    <script src="data-api.js"></script>
+
+    <script>
+        // 全局变量
+        let allPlayers = [];
+        let allMatches = [];
+
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            setupNavigation();
+            loadOverview();
+            loadPlayers();
+            setupPlayerSearch();
+            loadMatches();
+            loadGoals();
+            loadAttendanceStats();
+            loadFinance();
+        });
+
+        // 粒子效果
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // 导航切换
+        function setupNavigation() {
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tab = this.dataset.tab;
+                    
+                    navBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('.content-card').forEach(card => {
+                        card.style.display = 'none';
+                    });
+                    
+                    document.getElementById(tab + '-section').style.display = 'block';
+                    
+                    // 切换到财务管理时刷新
+                    if (tab === 'finance') {
+                        loadFinance();
+                    }
+                });
+            });
+        }
+
+        // ========== 数据总览 ==========
+        async function loadOverview() {
+            try {
+                const stats = await DataAPI.getStats();
+                
+                document.getElementById('overview-stats').innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-value">${stats.playerCount}</div>
+                        <div class="stat-label">注册球员</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${stats.matchCount}</div>
+                        <div class="stat-label">比赛场次</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${stats.totalGoals}</div>
+                        <div class="stat-label">总进球数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${stats.record}</div>
+                        <div class="stat-label">战绩统计</div>
+                    </div>
+                `;
+                
+                renderGoalsChart();
+            } catch (err) {
+                console.error('加载总览失败:', err);
+                showNotification('加载数据失败');
+            }
+        }
+
+        async function renderGoalsChart() {
+            try {
+                const players = allPlayers.filter(p => p.goals > 0)
+                    .sort((a, b) => b.goals - a.goals)
+                    .slice(0, 8);
+                
+                const container = document.getElementById('goalsChart');
+                
+                if (players.length === 0) {
+                    container.innerHTML = `
+                        <h4>球员进球排行</h4>
+                        <div class="empty-state">
+                            <p>暂无进球数据</p>
+                            <small>录入比赛并添加进球球员后，这里将显示进球排行</small>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const rankEmojis = ['👑', '🥈', '🥉'];
+                
+                container.innerHTML = `
+                    <h4>球员进球排行</h4>
+                    ${players.map((player, index) => {
+                        const isTop3 = index < 3;
+                        return `
+                            <div class="goals-rank-item ${isTop3 ? 'top3' : ''}">
+                                <div class="rank-badge ${isTop3 ? (index === 0 ? 'gold' : index === 1 ? 'silver' : 'bronze') : 'normal'}">
+                                    ${isTop3 ? rankEmojis[index] : index + 1}
+                                </div>
+                                <div class="player-name">${player.number || ''} ${player.name}</div>
+                                <div class="goals-count">${player.goals}</div>
+                            </div>
+                        `;
+                    }).join('')}
+                `;
+            } catch (err) {
+                console.error('渲染进球排行失败:', err);
+            }
+        }
+
+        // ========== 球员管理 ==========
+        async function loadPlayers() {
+            try {
+                allPlayers = await PlayersAPI.getAll();
+                allPlayers.sort((a, b) => (a.number || 999) - (b.number || 999));
+                renderPlayersTable(allPlayers);
+            } catch (err) {
+                console.error('加载球员失败:', err);
+                showNotification('加载球员失败');
+            }
+        }
+
+        function renderPlayersTable(players) {
+            const tbody = document.getElementById('players-tbody');
+            
+            if (players.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <p>暂无球员数据</p>
+                            <small>点击"添加球员"按钮添加新球员</small>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = players.map(player => `
+                <tr>
+                    <td><span class="tag tag-gold">${player.number || '-'}</span></td>
+                    <td><span class="player-name">${player.name}</span></td>
+                    <td><span class="tag tag-gold">${player.goals || 0} 球</span></td>
+                    <td><span class="tag tag-blue">${player.attendance || 0} 次</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary btn-small" onclick="editPlayer('${player.id}')">编辑</button>
+                            <button class="btn btn-danger btn-small" onclick="deletePlayer('${player.id}')">删除</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function setupPlayerSearch() {
+            document.getElementById('player-search').addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase().trim();
+                
+                if (!query) {
+                    renderPlayersTable(allPlayers);
+                    return;
+                }
+                
+                const filtered = allPlayers.filter(p => 
+                    p.name.toLowerCase().includes(query) ||
+                    (p.number && p.number.toString().includes(query))
+                ).sort((a, b) => (a.number || 999) - (b.number || 999));
+                
+                renderPlayersTable(filtered);
+            });
+        }
+
+        function openPlayerModal(playerId = null) {
+            const modal = document.getElementById('player-modal');
+            const title = document.getElementById('player-modal-title');
+            
+            if (playerId) {
+                const player = allPlayers.find(p => p.id === playerId);
+                if (player) {
+                    title.textContent = '编辑球员';
+                    document.getElementById('player-id').value = player.id;
+                    document.getElementById('player-name').value = player.name;
+                    document.getElementById('player-number').value = player.number || '';
+                }
+            } else {
+                title.textContent = '添加球员';
+                document.getElementById('player-form').reset();
+                document.getElementById('player-id').value = '';
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closePlayerModal() {
+            document.getElementById('player-modal').classList.remove('active');
+        }
+
+        async function savePlayer(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('player-id').value;
+            const name = document.getElementById('player-name').value.trim();
+            const number = document.getElementById('player-number').value ? parseInt(document.getElementById('player-number').value) : null;
+            
+            if (!name) {
+                showNotification('请输入球员姓名');
+                return;
+            }
+            
+            try {
+                if (id) {
+                    await PlayersAPI.update(id, { name, number });
+                    showNotification('球员已更新');
+                } else {
+                    await PlayersAPI.create({ name, number, goals: 0, attendance: 0 });
+                    showNotification('球员已添加');
+                }
+                
+                closePlayerModal();
+                loadPlayers();
+                loadOverview();
+            } catch (err) {
+                console.error('保存球员失败:', err);
+                showNotification('保存失败: ' + err.message);
+            }
+        }
+
+        async function editPlayer(id) {
+            openPlayerModal(id);
+        }
+
+        async function deletePlayer(id) {
+            if (!confirm('确定要删除这名球员吗？')) return;
+            
+            try {
+                await PlayersAPI.delete(id);
+                showNotification('球员已删除');
+                loadPlayers();
+                loadOverview();
+            } catch (err) {
+                console.error('删除球员失败:', err);
+                showNotification('删除失败');
+            }
+        }
+
+        // ========== 比赛管理 ==========
+        async function loadMatches() {
+            try {
+                allMatches = await MatchesAPI.getAll();
+                renderMatchesList(allMatches);
+            } catch (err) {
+                console.error('加载比赛失败:', err);
+                showNotification('加载比赛失败');
+            }
+        }
+
+        function renderMatchesList(matches) {
+            const container = document.getElementById('matches-list');
+            
+            if (matches.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <p>暂无比赛记录</p>
+                        <small>点击"添加比赛"按钮添加新比赛</small>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = matches.map(match => {
+                const date = new Date(match.date);
+                const month = (date.getMonth() + 1) + '月';
+                const day = date.getDate();
+                
+                const result = match.ourGoals > match.theirGoals ? '胜' : 
+                              match.ourGoals < match.theirGoals ? '负' : '平';
+                
+                let scorersHtml = '';
+                if (match.scorersWithGoals && match.scorersWithGoals.length > 0) {
+                    const sortedScorers = [...match.scorersWithGoals].sort((a, b) => b.goals - a.goals);
+                    const scorerTags = sortedScorers.map(s => 
+                        `<span class="scorer-tag"><span class="goals">${s.goals}</span>${s.number}号${s.name}</span>`
+                    ).join('');
+                    scorersHtml = `
+                        <div class="match-scorers">
+                            <div class="scorers-title">⚽ 进球球员</div>
+                            <div class="scorers-tags">${scorerTags}</div>
+                        </div>
+                    `;
+                }
+                
+                return `
+                    <div class="match-card">
+                        <div class="match-header">
+                            <div class="match-date">
+                                <span class="month">${month}</span>
+                                <span class="day">${day}</span>
+                            </div>
+                            <div class="match-teams">
+                                <span class="team">长安众志诚</span>
+                                <span class="score">${match.ourGoals}-${match.theirGoals}</span>
+                                <span class="team">${match.opponent}</span>
+                            </div>
+                            <span class="match-result ${result === '胜' ? 'win' : result === '负' ? 'loss' : 'draw'}">${result}</span>
+                        </div>
+                        ${scorersHtml}
+                        <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="btn btn-secondary btn-small" onclick="editMatch('${match.id}')">编辑</button>
+                            <button class="btn btn-danger btn-small" onclick="deleteMatch('${match.id}')">删除</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openMatchModal(matchId = null) {
+            const modal = document.getElementById('match-modal');
+            const title = document.getElementById('match-modal-title');
+            
+            // 加载球员列表到下拉框
+            const scorersSelect = document.getElementById('match-scorers');
+            const attendeesSelect = document.getElementById('match-attendees');
+            
+            scorersSelect.innerHTML = allPlayers.map(p => 
+                `<option value="${p.id}">${p.number || '-'} ${p.name}</option>`
+            ).join('');
+            
+            attendeesSelect.innerHTML = allPlayers.map(p => 
+                `<option value="${p.id}">${p.number || '-'} ${p.name}</option>`
+            ).join('');
+            
+            if (matchId) {
+                const match = allMatches.find(m => m.id === matchId);
+                if (match) {
+                    title.textContent = '编辑比赛';
+                    document.getElementById('match-id').value = match.id;
+                    document.getElementById('match-date').value = match.date;
+                    document.getElementById('match-opponent').value = match.opponent;
+                    document.getElementById('match-our-goals').value = match.ourGoals;
+                    document.getElementById('match-their-goals').value = match.theirGoals;
+                    
+                    // 选中进球球员
+                    if (match.scorersWithGoals) {
+                        const scorerIds = match.scorersWithGoals.map(s => s.playerId);
+                        Array.from(scorersSelect.options).forEach(opt => {
+                            opt.selected = scorerIds.includes(opt.value);
+                        });
+                    }
+                    
+                    // 选中参赛球员
+                    if (match.attendees) {
+                        Array.from(attendeesSelect.options).forEach(opt => {
+                            opt.selected = match.attendees.includes(opt.value);
+                        });
+                    }
+                }
+            } else {
+                title.textContent = '添加比赛';
+                document.getElementById('match-form').reset();
+                document.getElementById('match-id').value = '';
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeMatchModal() {
+            document.getElementById('match-modal').classList.remove('active');
+        }
+
+        async function saveMatch(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('match-id').value;
+            const date = document.getElementById('match-date').value;
+            const opponent = document.getElementById('match-opponent').value.trim();
+            const ourGoals = parseInt(document.getElementById('match-our-goals').value) || 0;
+            const theirGoals = parseInt(document.getElementById('match-their-goals').value) || 0;
+            
+            const selectedScorers = Array.from(document.getElementById('match-scorers').selectedOptions);
+            const selectedAttendees = Array.from(document.getElementById('match-attendees').selectedOptions);
+            
+            // 计算进球球员详情
+            const scorersWithGoals = [];
+            selectedScorers.forEach(option => {
+                const player = allPlayers.find(p => p.id === option.value);
+                if (player) {
+                    // 简单处理：每个选中球员算1球，实际可根据需求调整
+                    scorersWithGoals.push({
+                        playerId: player.id,
+                        number: player.number,
+                        name: player.name,
+                        goals: 1
+                    });
+                }
+            });
+            
+            const attendees = selectedAttendees.map(opt => opt.value);
+            
+            try {
+                const matchData = {
+                    date,
+                    opponent,
+                    ourGoals,
+                    theirGoals,
+                    result: ourGoals > theirGoals ? '胜' : theirGoals > ourGoals ? '负' : '平',
+                    scorersWithGoals,
+                    attendees
+                };
+                
+                if (id) {
+                    await MatchesAPI.update(id, matchData);
+                    showNotification('比赛已更新');
+                } else {
+                    await MatchesAPI.create(matchData);
+                    showNotification('比赛已添加');
+                }
+                
+                closeMatchModal();
+                loadMatches();
+                loadOverview();
+                loadGoals();
+            } catch (err) {
+                console.error('保存比赛失败:', err);
+                showNotification('保存失败: ' + err.message);
+            }
+        }
+
+        async function editMatch(id) {
+            openMatchModal(id);
+        }
+
+        async function deleteMatch(id) {
+            if (!confirm('确定要删除这场比赛吗？')) return;
+            
+            try {
+                await MatchesAPI.delete(id);
+                showNotification('比赛已删除');
+                loadMatches();
+                loadOverview();
+                loadGoals();
+            } catch (err) {
+                console.error('删除比赛失败:', err);
+                showNotification('删除失败');
+            }
+        }
+
+        // ========== 进球统计 ==========
+        async function loadGoals() {
+            try {
+                const players = allPlayers.filter(p => p.goals > 0)
+                    .sort((a, b) => b.goals - a.goals);
+                
+                const container = document.getElementById('goals-list');
+                
+                if (players.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <p>暂无进球数据</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const rankEmojis = ['👑', '🥈', '🥉'];
+                
+                container.innerHTML = players.map((player, index) => `
+                    <div style="display: flex; align-items: center; padding: 15px; background: rgba(255,255,255,0.03); border-radius: 12px; margin-bottom: 10px;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: ${index < 3 ? 'linear-gradient(135deg, #ffd700, #f5c800)' : 'rgba(255,255,255,0.1)'}; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-right: 15px; color: ${index < 3 ? '#1a1a2e' : '#ffffff'};">
+                            ${index < 3 ? rankEmojis[index] : index + 1}
+                        </div>
+                        <div style="flex: 1;">
+                            <div class="player-name">${player.number || ''} ${player.name}</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="font-size: 1.4em; font-weight: 700; color: #ffd700;">${player.goals}</span>
+                            <span style="color: rgba(255,255,255,0.5);">球</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error('加载进球统计失败:', err);
+            }
+        }
+
+        // ========== 考勤管理 ==========
+        async function loadAttendanceStats() {
+            try {
+                // 简化的考勤统计
+                const stats = allPlayers.map(player => {
+                    const playerMatches = allMatches.filter(m => 
+                        m.attendees && m.attendees.includes(player.id)
+                    );
+                    const count = playerMatches.length;
+                    const total = allMatches.length;
+                    const rate = total > 0 ? Math.round((count / total) * 100) + '%' : '-';
+                    
+                    return {
+                        id: player.id,
+                        name: player.name,
+                        number: player.number,
+                        count,
+                        rate
+                    };
+                }).sort((a, b) => b.count - a.count);
+                
+                const container = document.getElementById('attendance-stats');
+                
+                if (stats.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><p>暂无数据</p></div>';
+                    return;
+                }
+                
+                container.innerHTML = `
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50px;">排名</th>
+                                    <th>球员</th>
+                                    <th>出勤次数</th>
+                                    <th>出勤率</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${stats.map((player, index) => `
+                                    <tr>
+                                        <td>
+                                            <div class="player-avatar" style="width: 32px; height: 32px; font-size: 0.85em; ${index < 3 ? '' : 'background: rgba(255,255,255,0.1);'}">
+                                                ${index + 1}
+                                            </div>
+                                        </td>
+                                        <td><span class="player-name">${player.number || ''} ${player.name}</span></td>
+                                        <td><span class="tag tag-blue">${player.count}次</span></td>
+                                        <td><span class="tag tag-gold" style="font-size: 1.1em;">${player.rate}</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } catch (err) {
+                console.error('加载考勤统计失败:', err);
+            }
+        }
+
+        // ========== 财务管理 ==========
+        async function loadFinance() {
+            try {
+                const records = await FinanceAPI.getAll();
+                loadFinanceSummary(records);
+                loadFinanceTable(records);
+            } catch (err) {
+                console.error('加载财务数据失败:', err);
+                showNotification('加载财务数据失败');
+            }
+        }
+
+        function loadFinanceSummary(records) {
+            const totalIncome = records.reduce((sum, r) => sum + (r.income || 0), 0);
+            const totalVenueFee = records.reduce((sum, r) => sum + (r.venueFee || 0), 0);
+            const totalExpense = records.reduce((sum, r) => sum + (r.expense || 0), 0);
+            const balance = totalIncome - totalVenueFee - totalExpense;
+            
+            document.getElementById('finance-summary').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value" style="color: var(--success);">¥${totalIncome}</div>
+                    <div class="stat-label">总收入</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: #ff6b6b;">¥${totalVenueFee + totalExpense}</div>
+                    <div class="stat-label">总支出</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: ${balance >= 0 ? 'var(--success)' : '#ff6b6b'};">¥${balance}</div>
+                    <div class="stat-label">当前余额</div>
+                </div>
+            `;
+        }
+
+        function loadFinanceTable(records) {
+            const tbody = document.getElementById('finance-table-body');
+            
+            if (records.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <p>暂无财务记录</p>
+                            <small>点击"添加记录"按钮添加新记录</small>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = records.map(record => {
+                const date = new Date(record.date).toLocaleDateString();
+                const totalExpense = (record.venueFee || 0) + (record.expense || 0);
+                
+                let typeDisplay = record.remark || '-';
+                if (record.matchResult) {
+                    typeDisplay = `<span class="tag tag-gold">${record.matchResult}</span>`;
+                }
+                
+                const expenseDisplay = totalExpense > 0 ? `¥${totalExpense}` : '-';
+                
+                return `
+                    <tr>
+                        <td>${date}</td>
+                        <td>${typeDisplay}</td>
+                        <td style="color: var(--success);">¥${record.income || 0}</td>
+                        <td style="color: #ff6b6b;">${expenseDisplay}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-secondary btn-small" onclick="editFinanceRecord('${record.id}')">编辑</button>
+                                <button class="btn btn-danger btn-small" onclick="deleteFinanceRecord('${record.id}')">删除</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openFinanceModal(recordId = null) {
+            const modal = document.getElementById('finance-modal');
+            const title = document.getElementById('finance-modal-title');
+            
+            // 加载比赛列表
+            loadFinanceMatchOptions();
+            
+            if (recordId) {
+                title.textContent = '编辑记录';
+            } else {
+                title.textContent = '添加记录';
+                document.getElementById('finance-form').reset();
+                document.getElementById('finance-record-id').value = '';
+                document.getElementById('finance-date').value = new Date().toISOString().split('T')[0];
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeFinanceModal() {
+            document.getElementById('finance-modal').classList.remove('active');
+        }
+
+        function loadFinanceMatchOptions() {
+            const select = document.getElementById('finance-match');
+            select.innerHTML = '<option value="">-- 不关联比赛 --</option>' +
+                allMatches.map(m => 
+                    `<option value="${m.id}">${m.date} vs ${m.opponent} (${m.ourGoals}-${m.theirGoals})</option>`
+                ).join('');
+        }
+
+        function onFinanceMatchChange() {
+            const matchId = document.getElementById('finance-match').value;
+            if (matchId) {
+                const match = allMatches.find(m => m.id === matchId);
+                if (match) {
+                    const income = (match.attendees ? match.attendees.length : 0) * 30;
+                    document.getElementById('finance-income').value = income;
+                    document.getElementById('finance-description').value = `${match.opponent} (${match.ourGoals}-${match.theirGoals})`;
+                }
+            } else {
+                document.getElementById('finance-income').value = '';
+                document.getElementById('finance-description').value = '';
+            }
+        }
+
+        async function saveFinance(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('finance-record-id').value;
+            const date = document.getElementById('finance-date').value;
+            const matchId = document.getElementById('finance-match').value;
+            const income = parseFloat(document.getElementById('finance-income').value) || 0;
+            const venueFee = parseFloat(document.getElementById('finance-venue-fee').value) || 0;
+            const expense = parseFloat(document.getElementById('finance-expense').value) || 0;
+            const description = document.getElementById('finance-description').value;
+            
+            try {
+                const recordData = {
+                    date,
+                    matchId,
+                    income,
+                    venueFee,
+                    expense,
+                    remark: description,
+                    matchResult: matchId ? (() => {
+                        const match = allMatches.find(m => m.id === matchId);
+                        return match ? `${match.ourGoals}-${match.theirGoals}${match.result} vs ${match.opponent}` : '';
+                    })() : ''
+                };
+                
+                if (id) {
+                    await FinanceAPI.update(id, recordData);
+                    showNotification('记录已更新');
+                } else {
+                    await FinanceAPI.create(recordData);
+                    showNotification('记录已添加');
+                }
+                
+                closeFinanceModal();
+                loadFinance();
+            } catch (err) {
+                console.error('保存财务记录失败:', err);
+                showNotification('保存失败: ' + err.message);
+            }
+        }
+
+        async function editFinanceRecord(id) {
+            try {
+                const records = await FinanceAPI.getAll();
+                const record = records.find(r => r.id === id);
+                if (record) {
+                    document.getElementById('finance-record-id').value = record.id;
+                    document.getElementById('finance-date').value = record.date;
+                    document.getElementById('finance-match').value = record.matchId || '';
+                    document.getElementById('finance-income').value = record.income || '';
+                    document.getElementById('finance-venue-fee').value = record.venueFee || '';
+                    document.getElementById('finance-expense').value = record.expense || '';
+                    document.getElementById('finance-description').value = record.remark || '';
+                    
+                    document.getElementById('finance-modal-title').textContent = '编辑记录';
+                    document.getElementById('finance-modal').classList.add('active');
+                }
+            } catch (err) {
+                console.error('获取记录失败:', err);
+            }
+        }
+
+        async function deleteFinanceRecord(id) {
+            if (!confirm('确定要删除这条记录吗？')) return;
+            
+            try {
+                await FinanceAPI.delete(id);
+                showNotification('记录已删除');
+                loadFinance();
+            } catch (err) {
+                console.error('删除记录失败:', err);
+                showNotification('删除失败');
+            }
+        }
+
+        // ========== 数据导入导出 ==========
+        async function exportAllData() {
+            try {
+                const data = await DataAPI.export();
+                const jsonData = JSON.stringify(data, null, 2);
+                const blob = new Blob([jsonData], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `长安众志诚数据库_${new Date().toLocaleDateString()}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showNotification('数据已导出');
+            } catch (err) {
+                console.error('导出失败:', err);
+                showNotification('导出失败');
+            }
+        }
+
+        function importData() {
+            document.getElementById('import-file').click();
+        }
+
+        async function handleFileImport(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                try {
+                    const jsonString = e.target.result;
+                    await DataAPI.import(JSON.parse(jsonString));
+                    showNotification('数据导入成功');
+                    location.reload();
+                } catch (err) {
+                    console.error('导入失败:', err);
+                    showNotification('导入失败: ' + err.message);
+                }
+                input.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function showStorageInfo() {
+            showNotification('数据存储在服务器数据库中');
+        }
+
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.add('active');
+            document.getElementById('reset-password').value = '';
+            document.getElementById('reset-error').style.display = 'none';
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.remove('active');
+        }
+
+        async function verifyResetPassword(e) {
+            e.preventDefault();
+            const password = document.getElementById('reset-password').value;
+            const errorEl = document.getElementById('reset-error');
+            
+            if (password === '123456') {
+                closeResetModal();
+                if (confirm('确定要清除所有数据吗？此操作不可恢复！')) {
+                    try {
+                        await DataAPI.reset();
+                        showNotification('数据已清除');
+                        setTimeout(() => location.reload(), 1000);
+                    } catch (err) {
+                        showNotification('清除失败');
+                    }
+                }
+            } else {
+                errorEl.textContent = '密码错误，请重新输入';
+                errorEl.style.display = 'block';
+                document.getElementById('reset-password').value = '';
+            }
+        }
+    </script>
+</body>
+</html>
